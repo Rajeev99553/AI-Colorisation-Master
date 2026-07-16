@@ -1,60 +1,77 @@
-<!--<h3><b>Colorful Image Colorization</b></h3>-->
-## <b>Colorful Image Colorization</b> [[Project Page]](http://richzhang.github.io/colorization/) <br>
-[Richard Zhang](https://richzhang.github.io/), [Phillip Isola](http://web.mit.edu/phillipi/), [Alexei A. Efros](http://www.eecs.berkeley.edu/~efros/). In [ECCV, 2016](http://arxiv.org/pdf/1603.08511.pdf).
+# 🎨 AI Photo Colorizer
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://ai-colorisation-master-rajeev-k-singh.streamlit.app/)
 
-**+ automatic colorization functionality for Real-Time User-Guided Image Colorization with Learned Deep Priors, SIGGRAPH 2017!**
+### 🔗 [**Try the live app →**](https://ai-colorisation-master-rajeev-k-singh.streamlit.app/)
 
-**[Sept20 Update]** Since it has been 3-4 years, I converted this repo to support minimal test-time usage in PyTorch. I also added our SIGGRAPH 2017 (it's an interactive method but can also do automatic). See the [Caffe branch](https://github.com/richzhang/colorization/tree/caffe) for the original release.
+A web app that brings black-and-white photos to life using deep learning. Upload an old or grayscale photo, and get a fully colorized version back — right in your browser, no code required.
 
-![Teaser Image](http://richzhang.github.io/colorization/resources/images/teaser4.jpg)
+Built on top of the deep colorization research by Zhang et al. (ECCV 2016 / SIGGRAPH 2017), wrapped in a clean, interactive **Streamlit** interface with instant previews and one-click downloads.
 
-**Clone the repository; install dependencies**
+---
 
-```
-git clone https://github.com/richzhang/colorization.git
-pip install requirements.txt
-```
+## ✨ Features
 
-**Colorize!** This script will colorize an image. The results should match the images in the `imgs_out` folder.
+- 📤 **Drag-and-drop upload** for any black-and-white or color photo
+- 🧠 Choice of two colorization models — **ECCV16** and **SIGGRAPH17** — or run both side by side
+- ⚡ Automatic GPU detection (uses CUDA if available, falls back to CPU seamlessly)
+- 🖼️ Instant before/after preview in the browser
+- ⬇️ One-click PNG download of the colorized result
+- ☁️ Ready to deploy on Streamlit Community Cloud out of the box
 
-```
-python demo_release.py -i imgs/ansel_adams3.jpg
-```
+---
 
-**Model loading in Python** The following loads pretrained colorizers. See [demo_release.py](demo_release.py) for some details on how to run the model. There are some pre and post-processing steps: convert to Lab space, resize to 256x256, colorize, and concatenate to the original full resolution, and convert to RGB.
+## 🚀 Try it locally
 
-```python
-import colorizers
-colorizer_eccv16 = colorizers.eccv16().eval()
-colorizer_siggraph17 = colorizers.siggraph17().eval()
-```
+```bash
+git clone https://github.com/Rajeev99553/AI-Colorisation-Master.git
+cd colorization-master
+python -m venv venv
+venv\Scripts\activate        # Windows
+# source venv/bin/activate   # macOS/Linux
 
-### Original implementation (Caffe branch)
-
-The original implementation contained train and testing, our network and AlexNet (for representation learning tests), as well as representation learning tests. It is in Caffe and is no longer supported. Please see the [caffe](https://github.com/richzhang/colorization/tree/caffe) branch for it.
-
-### Citation ###
-
-If you find these models useful for your resesarch, please cite with these bibtexs.
-
-```
-@inproceedings{zhang2016colorful,
-  title={Colorful Image Colorization},
-  author={Zhang, Richard and Isola, Phillip and Efros, Alexei A},
-  booktitle={ECCV},
-  year={2016}
-}
-
-@article{zhang2017real,
-  title={Real-Time User-Guided Image Colorization with Learned Deep Priors},
-  author={Zhang, Richard and Zhu, Jun-Yan and Isola, Phillip and Geng, Xinyang and Lin, Angela S and Yu, Tianhe and Efros, Alexei A},
-  journal={ACM Transactions on Graphics (TOG)},
-  volume={9},
-  number={4},
-  year={2017},
-  publisher={ACM}
-}
+pip install -r requirements.txt
+streamlit run app.py
 ```
 
-### Misc ###
-Contact Richard Zhang at rich.zhang at eecs.berkeley.edu for any questions or comments.
+Then open the local URL Streamlit prints (usually `http://localhost:8501`).
+
+> **Windows users:** if you hit an `OMP: Error #15` message on startup, run:
+> ```powershell
+> $env:KMP_DUPLICATE_LIB_OK = "TRUE"
+> ```
+> before launching Streamlit. This is a local Windows/PyTorch quirk and does not occur when deployed to Streamlit Cloud (Linux).
+
+---
+
+## 🧠 How it works
+
+1. The uploaded image's luminance (L) channel is extracted and resized to 256×256.
+2. One or both trained models predict the missing color (ab) channels.
+3. The predicted color is upsampled and merged back onto the image's original resolution.
+4. The result is converted back to RGB and shown/downloadable as a PNG.
+
+---
+
+## 🛠️ Tech stack
+
+- [Streamlit](https://streamlit.io/) — UI
+- [PyTorch](https://pytorch.org/) — model inference
+- [scikit-image](https://scikit-image.org/) — color space conversion
+- Pretrained colorization models (ECCV16 / SIGGRAPH17)
+
+---
+
+## 🙏 Credits & citation
+
+The underlying colorization models are based on the following research. This project builds an application layer on top of their published, pretrained models:
+
+> Zhang, R., Isola, P., & Efros, A. A. (2016). *Colorful Image Colorization.* ECCV.
+> Zhang, R., Zhu, J-Y., Isola, P., Geng, X., Lin, A. S., Yu, T., & Efros, A. A. (2017). *Real-Time User-Guided Image Colorization with Learned Deep Priors.* ACM Transactions on Graphics (SIGGRAPH).
+
+Original research repo: [richzhang/colorization](https://github.com/richzhang/colorization)
+
+---
+
+## 📄 License
+
+This project is built on top of research code released by the original authors. Refer to the original repository for licensing terms on the underlying models. The application/UI layer in this repo is free to use and adapt.
